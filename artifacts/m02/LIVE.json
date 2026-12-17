@@ -1,0 +1,15 @@
+{
+  "module": "M02",
+  "case_id": "LIVE",
+  "profile": "live",
+  "commit": "none",
+  "config_digest": "m02",
+  "fixture_version": "tm-5.0.0",
+  "prompt_version": "tm-5.0.0",
+  "model": "qwen-flash",
+  "status": "PASS",
+  "expected": "合成短句返回，或留下不含正文的失败类别",
+  "actual": "generation_ok",
+  "trace_id": "0818dd64-c5f3-44c6-84b0-68949af4eeea",
+  "elapsed_ms": 1534
+}

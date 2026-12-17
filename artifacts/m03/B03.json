@@ -1,0 +1,15 @@
+{
+  "module": "M03",
+  "case_id": "B03",
+  "profile": "fixture",
+  "commit": "none",
+  "config_digest": "m03",
+  "fixture_version": "tm-5.0.0",
+  "prompt_version": "tm-5.0.0",
+  "model": "qwen-flash",
+  "status": "PASS",
+  "expected": "22:00 至 08:00 不发送，撤销后不发送，121 分钟后疲惫失效",
+  "actual": "1 0 0 1",
+  "trace_id": null,
+  "elapsed_ms": 349
+}

@@ -1,0 +1,14 @@
+# 密钥和本地口令，不进版本库
+docker.env
+**/.env
+!**/.env.example
+
+# 本机运行产生的数据
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+node_modules/
+var/v5/private/**
+!var/v5/private/.gitkeep
+var/v5/metrics/*.jsonl

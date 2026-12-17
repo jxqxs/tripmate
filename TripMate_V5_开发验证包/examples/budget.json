@@ -1,0 +1,9 @@
+{
+  "budget_fen": 120000,
+  "items": [
+    {"slot": 1, "unit_fen": 18000, "quantity": 2},
+    {"slot": 2, "unit_fen": 32000, "quantity": 1},
+    {"slot": 3, "unit_fen": 26000, "quantity": 1},
+    {"slot": 4, "unit_fen": 4000, "quantity": 2}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "module": "M00",
+  "case_id": "A00",
+  "profile": "fixture",
+  "commit": "none",
+  "config_digest": "bc29ca23d98f2d91d735b3cf2fb53e02d98d8137a0f4eecf3aefb8a8375c44d8",
+  "fixture_version": "tm-5.0.0",
+  "prompt_version": "tm-5.0.0",
+  "model": "none",
+  "status": "PASS",
+  "expected": "CONFIG_OK M00 fixture; /health/live 200; external 0",
+  "actual": "live 200",
+  "trace_id": null,
+  "elapsed_ms": 44
+}

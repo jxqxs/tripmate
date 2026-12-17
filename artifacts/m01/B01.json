@@ -1,0 +1,15 @@
+{
+  "module": "M01",
+  "case_id": "B01",
+  "profile": "fixture",
+  "commit": "none",
+  "config_digest": "m01",
+  "fixture_version": "tm-5.0.0",
+  "prompt_version": "tm-5.0.0",
+  "model": "none",
+  "status": "PASS",
+  "expected": "乙不可见；Redis 停止后仍能读且不能重复创建",
+  "actual": "98b0a6d4-c9a8-447c-953c-279d4ffe4ed7",
+  "trace_id": null,
+  "elapsed_ms": 1160
+}

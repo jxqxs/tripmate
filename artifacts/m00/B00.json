@@ -1,0 +1,15 @@
+{
+  "module": "M00",
+  "case_id": "B00",
+  "profile": "fixture",
+  "commit": "none",
+  "config_digest": "bc29ca23d98f2d91d735b3cf2fb53e02d98d8137a0f4eecf3aefb8a8375c44d8",
+  "fixture_version": "tm-5.0.0",
+  "prompt_version": "tm-5.0.0",
+  "model": "none",
+  "status": "PASS",
+  "expected": "M99、768、local_model 均启动失败且只报类别",
+  "actual": "stage/profile, embedding dimension, app.local_model",
+  "trace_id": null,
+  "elapsed_ms": 8
+}

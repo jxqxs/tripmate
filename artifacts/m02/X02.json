@@ -1,0 +1,15 @@
+{
+  "module": "M02",
+  "case_id": "X02",
+  "profile": "fixture",
+  "commit": "none",
+  "config_digest": "m02",
+  "fixture_version": "tm-5.0.0",
+  "prompt_version": "tm-5.0.0",
+  "model": "qwen-flash",
+  "status": "PASS",
+  "expected": "只剩一次额度时只有一条进入传输层，另一条降级，重放不再发送",
+  "actual": "degraded ok",
+  "trace_id": null,
+  "elapsed_ms": 363
+}

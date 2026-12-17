@@ -1,0 +1,15 @@
+{
+  "module": "M03",
+  "case_id": "A03",
+  "profile": "fixture",
+  "commit": "none",
+  "config_digest": "m03",
+  "fixture_version": "tm-5.0.0",
+  "prompt_version": "tm-5.0.0",
+  "model": "qwen-flash",
+  "status": "PASS",
+  "expected": "两种角色卡片一致，五轮称呼和边界没有失配，重开可恢复",
+  "actual": "7f10c92f-76e3-4852-b306-3cc7cf9d768d",
+  "trace_id": "7f10c92f-76e3-4852-b306-3cc7cf9d768d",
+  "elapsed_ms": 1179
+}

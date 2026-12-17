@@ -1,0 +1,15 @@
+{
+  "module": "M02",
+  "case_id": "B02",
+  "profile": "fixture",
+  "commit": "none",
+  "config_digest": "m02",
+  "fixture_version": "tm-5.0.0",
+  "prompt_version": "tm-5.0.0",
+  "model": "qwen-flash",
+  "status": "PASS",
+  "expected": "可重试一次，授权和不明扣费不重发，追踪失败仍返回答案且不含哨兵",
+  "actual": "classified",
+  "trace_id": null,
+  "elapsed_ms": 521
+}

@@ -1,0 +1,15 @@
+{
+  "module": "M01",
+  "case_id": "A01",
+  "profile": "fixture",
+  "commit": "none",
+  "config_digest": "m01",
+  "fixture_version": "tm-5.0.0",
+  "prompt_version": "tm-5.0.0",
+  "model": "none",
+  "status": "PASS",
+  "expected": "并发一次只产生一条旅行，重启可读回，异文 409",
+  "actual": "0e6f1bbb-f340-4528-88d2-4a58590bd9f7",
+  "trace_id": null,
+  "elapsed_ms": 476
+}

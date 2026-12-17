@@ -1,0 +1,36 @@
+TripMate V5 / 本机验证记录 / 2026-12-17
+Linux Python 3.12.16  mcp 1.29.0  pydantic 2.13.4  pydantic-settings 2.15.0
+范围为本机规则、stdio 和配置自检。输入全部为合成数据，未访问供应商。
+
+$ python check_ini.py config.ini
+CONFIG_OK M00 fixture art=fixture
+
+$ python smoke_mcp.py
+CONNECTED 2025-11-25 ['check_visit_window', 'summarize_trip_cost']
+PASS window_short
+PASS window_equal
+PASS window_ok
+PASS route_unknown
+PASS time_negative
+PASS extra_field
+PASS budget_original
+PASS budget_unknown
+PASS actual_replaces
+PASS actual_zero
+PASS known_exceeds
+PASS duplicate_slot
+PASS float_fen
+PASS budget_removed
+{"status": "PASS", "tools": 2, "cases": 14, "external_calls": 0}
+
+$ python calculate.py window examples/window.json --transport direct
+{"status":"conflict","available_s":300,"slack_s":-300}
+
+$ python calculate.py window examples/window.json --transport stdio
+{"status":"conflict","available_s":300,"slack_s":-300}
+
+$ python calculate.py budget examples/budget.json --transport direct
+{"status":"within","known_fen":102000,"unknown_slots":[],"remaining_fen":18000}
+
+$ python calculate.py budget examples/budget.json --transport stdio
+{"status":"within","known_fen":102000,"unknown_slots":[],"remaining_fen":18000}

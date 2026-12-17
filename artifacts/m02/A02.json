@@ -1,0 +1,15 @@
+{
+  "module": "M02",
+  "case_id": "A02",
+  "profile": "fixture",
+  "commit": "none",
+  "config_digest": "m02",
+  "fixture_version": "tm-5.0.0",
+  "prompt_version": "tm-5.0.0",
+  "model": "qwen-flash",
+  "status": "PASS",
+  "expected": "fixture 记下根链路和模型尝试，成本为空，外部请求为零",
+  "actual": "c0e3637e-a9ce-4fbe-a8cd-58cc524c7336",
+  "trace_id": "c0e3637e-a9ce-4fbe-a8cd-58cc524c7336",
+  "elapsed_ms": 267
+}

@@ -1,0 +1,15 @@
+{
+  "module": "M01",
+  "case_id": "X01",
+  "profile": "fixture",
+  "commit": "none",
+  "config_digest": "m01",
+  "fixture_version": "tm-5.0.0",
+  "prompt_version": "tm-5.0.0",
+  "model": "none",
+  "status": "PASS",
+  "expected": "相同旅行 ID 在两个环境的库、缓存和文件互不可读",
+  "actual": "81a490bd-db6b-4782-8890-211c64def0cc",
+  "trace_id": null,
+  "elapsed_ms": 296
+}

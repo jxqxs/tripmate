@@ -1,0 +1,15 @@
+{
+  "module": "M00",
+  "case_id": "X00",
+  "profile": "live",
+  "commit": "none",
+  "config_digest": "bc29ca23d98f2d91d735b3cf2fb53e02d98d8137a0f4eecf3aefb8a8375c44d8",
+  "fixture_version": "tm-5.0.0",
+  "prompt_version": "tm-5.0.0",
+  "model": "none",
+  "status": "PASS",
+  "expected": "缺变量非零退出且只含名称，随后默认自检恢复",
+  "actual": "CONFIG_FAIL missing env TM_SESSION_SECRET,DATABASE_URL,REDIS_URL,DASHSCOPE_API_KEY,DASHSCOPE_BASE_URL,LANGSMITH_API_KEY",
+  "trace_id": null,
+  "elapsed_ms": 112
+}
