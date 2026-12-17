@@ -11,5 +11,5 @@
   "expected": "两种人设都只显示已核实卡片和固定短句",
   "actual": "G104 62000",
   "trace_id": null,
-  "elapsed_ms": 257
+  "elapsed_ms": 270
 }

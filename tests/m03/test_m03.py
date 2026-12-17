@@ -141,21 +141,21 @@ def test_a03_same_card_two_voices(tmp_path):
     输入：tmp_path 为追踪目录。
     输出：无。通过后写入 A03 结果。
     """
-    started = time.perf_counter()
+    started = time.perf_counter()#开始时间
     app = _app(trace=str(tmp_path / "runs.jsonl"))  # 追踪写到临时文件，用来确认哨兵没有落盘
     personas = load_personas(ROOT / "document" / "config.ini")  # 称呼和禁用表达从配置读
-    username = f"m3a-{uuid.uuid4().hex[:8]}"
-    password = "jia-pass"
+    username = f"m3a-{uuid.uuid4().hex[:8]}"#测试用账号
+    password = "jia-pass"#测试用密码
     owner = provision_user(app.state.runtime.engine, username, password)  # 播种事实卡时要用这个用户编号
     trace_id = None  # 温柔型第一轮的 run_id，兼作这条验收的追踪号
-    mismatches = []  # 两种角色五轮里所有失配类别
+    mismatches = []  # 两种角色五轮里所有失配类别，初始为空列表
     try:
         with TestClient(app) as client:
             csrf = _login(client, username, password)
             rounds = {}  # 每个角色的五轮响应
             for persona in ("gentle", "genki"):
                 trip = client.post("/api/v1/trips", headers={"X-CSRF-Token": csrf, "Idempotency-Key": uuid.uuid4().hex}, json={"title": "两日"})  # 每个角色自己的行程，避免先播种的建议串到另一个角色
-                trip_id = trip.json()["trip_id"]
+                trip_id = trip.json()["trip_id"]#行程编号
                 key = uuid.uuid4().hex  # 第一轮的幂等键。重放必须用同一把，且不补线程编号
                 first = _turn(client, csrf, f"你好 {SENTINEL}", persona, trip_id, key=key)  # 原话里带哨兵
                 assert first.status_code == 200, first.text  # 第一轮闲聊必须成功，后面的轮次都续在这个线程上

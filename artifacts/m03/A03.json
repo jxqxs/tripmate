@@ -9,7 +9,7 @@
   "model": "qwen-flash",
   "status": "PASS",
   "expected": "两种角色卡片一致，五轮称呼和边界没有失配，重开可恢复",
-  "actual": "7f10c92f-76e3-4852-b306-3cc7cf9d768d",
-  "trace_id": "7f10c92f-76e3-4852-b306-3cc7cf9d768d",
-  "elapsed_ms": 1179
+  "actual": "ffe6c4a8-b01f-4f73-af0a-d97710b463ee",
+  "trace_id": "ffe6c4a8-b01f-4f73-af0a-d97710b463ee",
+  "elapsed_ms": 1283
 }
