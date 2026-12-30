@@ -1,0 +1,17 @@
+{
+  "dataset_id": "tripmate-jzh-20261218-v1",
+  "checked_on": "2026-12-18",
+  "cities": 25,
+  "poi_documents": 45,
+  "city_navigation_files": 25,
+  "indexable_documents": 45,
+  "source_pages": 46,
+  "eval_answerable": 30,
+  "eval_unanswerable": 10,
+  "eval_isolation": 10,
+  "eval_status": "not_run",
+  "embedding_status": "not_generated",
+  "api_import_status": "not_sent",
+  "scope": "public_guide",
+  "review_due_on": "2027-03-18"
+}

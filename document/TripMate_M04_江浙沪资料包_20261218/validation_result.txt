@@ -1,0 +1,7 @@
+TripMate M04 江浙沪资料包 / 文件验证 / 2026-12-18
+Linux / Python 3.12.16
+核对的是文件结构、出处绑定、哈希、覆盖和标注。未生成向量、未调用模型、未运行检索或导入 API。
+PACK_OK 45 guides 25 cities 46 sources 50 eval specifications
+Checked file integrity and labels. Retrieval, embeddings and live status were not tested.
+PASS 导入中间格式共 45 行，覆盖 25 城。重复预处理输出一致，来源附录不进入事实正文。
+PASS 修改资料正文后校验失败，防止旧哈希被误当成新版本。

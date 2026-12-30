@@ -1,0 +1,692 @@
+[
+  {
+    "source_id": "MCT-34850",
+    "title": "5A级旅游景区 - 中国共产党一大•二大•四大纪念馆景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34850",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "274a87876c119652bd3a186ee90d091b78e9b068dd416faea701211156d94c12",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-shanghai-shanghai-cpc-memorials"
+    ]
+  },
+  {
+    "source_id": "MCT-34851",
+    "title": "5A级旅游景区 - 西沙明珠湖景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34851",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "958ce9aa177bcf95b8164d942f7479c8bde72632da85c69beec09d0dc6e87348",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-shanghai-shanghai-xisha-mingzhu"
+    ]
+  },
+  {
+    "source_id": "MCT-34852",
+    "title": "5A级旅游景区 - 苏州市苏州园林（拙政园－留园－虎丘）",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34852",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "ad476e238065a6c495b7bd4049a50bb15816110f9ae6c8888cad59586d4b5323",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-suzhou-suzhou-gardens"
+    ]
+  },
+  {
+    "source_id": "MCT-34853",
+    "title": "5A级旅游景区 - 苏州市周庄古镇景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34853",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "3d1144c1f91264df457870a66593739d60b8cac81af97873e0b7b60dbcb493c9",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-suzhou-zhouzhuang"
+    ]
+  },
+  {
+    "source_id": "MCT-34855",
+    "title": "5A级旅游景区 - 无锡市中央电视台无锡影视基地三国水浒景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34855",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "f19eee4c9000ce8884ff535896c9a193cd552c316ac4e7fbafd88928a624f275",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-wuxi-film-base"
+    ]
+  },
+  {
+    "source_id": "MCT-34858",
+    "title": "5A级旅游景区 - 江苏省南京市夫子庙—秦淮风光带景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34858",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "a14b2f04ebec49f8ead4e96a799852dfcbe726e6a027558cd83833eabaa983d1",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-nanjing-fuzimiao-qinhuai"
+    ]
+  },
+  {
+    "source_id": "MCT-34859",
+    "title": "5A级旅游景区 - 常州市环球恐龙城休闲旅游区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34859",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "f86e69eecb85195eb68012fa42c7125847c4c8a5dcb6b6fcd1ace3d5b2c2262d",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-changzhou-dinosaur-city"
+    ]
+  },
+  {
+    "source_id": "MCT-34860",
+    "title": "5A级旅游景区 - 扬州市瘦西湖风景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34860",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "169b7acf164c3682d2d372f94f5f8e1a6a0e14ac255e9f601f6afa972e9ef838",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-yangzhou-slender-west-lake"
+    ]
+  },
+  {
+    "source_id": "MCT-34861",
+    "title": "5A级旅游景区 - 南通市濠河风景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34861",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "2afbb4f8dea845b80621e41da9d86f516bc3e28b3f6385effd36029d04869b6f",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-nantong-hao-river"
+    ]
+  },
+  {
+    "source_id": "MCT-34862",
+    "title": "5A级旅游景区 - 泰州市溱湖旅游景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34862",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "30bb6e2bd2806dea339224b4e391d7899d4e045044995d9f2b948d341dd81f06",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-taizhou-qin-lake"
+    ]
+  },
+  {
+    "source_id": "MCT-34864",
+    "title": "5A级旅游景区 - 镇江市金山•焦山•北固山风景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34864",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "9c44f364baf4a37507e72ef1a450a1464c551dc57e39a2220b04edd490ffe219",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-zhenjiang-three-hills"
+    ]
+  },
+  {
+    "source_id": "MCT-34865",
+    "title": "5A级旅游景区 - 无锡市鼋头渚风景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34865",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "f4d6477cdbe309c36c996b7de81f034b393bac440ee619db2b3b0f2a0b5280c3",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-wuxi-yuantouzhu"
+    ]
+  },
+  {
+    "source_id": "MCT-34866",
+    "title": "5A级旅游景区 - 苏州市吴中太湖旅游区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34866",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "63c63d3a77b9b0b27490a4615a677bb958c5f42b01532433a6a6ccdf90fb9730",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-suzhou-wuzhong-taihu"
+    ]
+  },
+  {
+    "source_id": "MCT-34867",
+    "title": "5A级旅游景区 - 苏州市沙家浜－虞山尚湖旅游区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34867",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "4bce0b7eac3284f6079b79ad054955a944d1d0233de52f3d8b7475af80dc029b",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-suzhou-shajiabang-yushan"
+    ]
+  },
+  {
+    "source_id": "MCT-34868",
+    "title": "5A级旅游景区 - 常州市天目湖景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34868",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "9a9e8bb85c289606501f8acfa41661bd334a8f60a9818680c2e5a47d404e7ac1",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-changzhou-tianmu-lake"
+    ]
+  },
+  {
+    "source_id": "MCT-34869",
+    "title": "5A级旅游景区 - 镇江市句容茅山景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34869",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "516480d6c095a66334aad944f989d290e3c0495a1ce5d2e41f60d6c1d1bd2321",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-zhenjiang-jurong-maoshan"
+    ]
+  },
+  {
+    "source_id": "MCT-34870",
+    "title": "5A级旅游景区 - 淮安市周恩来故里旅游景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34870",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "f758a5b89c090c7a1bc410b7aaad1790a848dd00d7dac7b2d29bf5e922df5d2f",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-huaian-zhou-enlai-hometown"
+    ]
+  },
+  {
+    "source_id": "MCT-34871",
+    "title": "5A级旅游景区 - 盐城市大丰中华麋鹿园景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34871",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "e6316426c4694cb5d0c80a5e9aad0d10ab1cdef1f3d1956c90b6623e38d19f45",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-yancheng-milu-park"
+    ]
+  },
+  {
+    "source_id": "MCT-34872",
+    "title": "5A级旅游景区 - 徐州市云龙湖景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34872",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "8ba005cdc96eee208fd1a558523747342982991d533985eb1bb34f2bfb119d26",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-xuzhou-yunlong-lake"
+    ]
+  },
+  {
+    "source_id": "MCT-34873",
+    "title": "5A级旅游景区 - 连云港市花果山景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34873",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "a25439c5794e0f61575f33058a47a4c93622f2c635a29fec09615c20f1a1c6f7",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-lianyungang-huaguo-mountain"
+    ]
+  },
+  {
+    "source_id": "MCT-34874",
+    "title": "5A级旅游景区 - 常州市中国春秋淹城旅游区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34874",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "fbe792cfb087eedeed7b0128aa4a69e8931708e21fb2090bb30b66e410a1c6d2",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-changzhou-yancheng-relic"
+    ]
+  },
+  {
+    "source_id": "MCT-34875",
+    "title": "5A级旅游景区 - 无锡市惠山古镇景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34875",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "167dcd6f4baff16cdae69362422f40cd81ac1d25a0c059707dce6a0ac04aea6c",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-wuxi-huishan-town"
+    ]
+  },
+  {
+    "source_id": "MCT-34876",
+    "title": "5A级旅游景区 - 宿迁市洪泽湖湿地景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34876",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "b19449b8962808a01a841a0c2383a154453b07a7d249e423921f6cc2eb3b4ff8",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-jiangsu-suqian-hongze-wetland"
+    ]
+  },
+  {
+    "source_id": "MCT-34878",
+    "title": "5A级旅游景区 - 杭州市西湖风景名胜区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34878",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "64fcac0704ea6f8ee90869ef70d98af0bae41d0cfcca4ccb10f1d0bf5cb44251",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-hangzhou-west-lake"
+    ]
+  },
+  {
+    "source_id": "MCT-34879",
+    "title": "5A级旅游景区 - 温州市雁荡山风景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34879",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "5b77dca5326f19bc2ab4983e2a58edee3cce38f0186c7bdc1f54786108cff7d8",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-wenzhou-yandang-mountain"
+    ]
+  },
+  {
+    "source_id": "MCT-34880",
+    "title": "5A级旅游景区 - 舟山市普陀山风景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34880",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "f873b88bfc823d9b2c1de3c044d27f69afd423d53eaf6309e2ae6fbb229c1466",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-zhoushan-putuo-mountain"
+    ]
+  },
+  {
+    "source_id": "MCT-34881",
+    "title": "5A级旅游景区 - 杭州市千岛湖风景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34881",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "58aadea497e924a6fec935bd48e09456eb85d51153dd193e12b85a52b365abaf",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-hangzhou-qiandao-lake"
+    ]
+  },
+  {
+    "source_id": "MCT-34882",
+    "title": "5A级旅游景区 - 嘉兴市乌镇古镇旅游区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34882",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "51c170507af3354d403b651d0425e430b52d476286dce45109a78916443fe4a7",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-jiaxing-wuzhen"
+    ]
+  },
+  {
+    "source_id": "MCT-34883",
+    "title": "5A级旅游景区 - 宁波市溪口－滕头旅游景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34883",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "30787493718f1dc87db3aafb78387665e2ff4181a9e70b0e727033342af3cd11",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-ningbo-xikou-tengtou"
+    ]
+  },
+  {
+    "source_id": "MCT-34885",
+    "title": "5A级旅游景区 - 嘉兴市南湖旅游区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34885",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "ad0c41925b473b3a3c0ad63bbe4cf6047a8f00835bd542b2997c34699b0e3dfa",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-jiaxing-south-lake"
+    ]
+  },
+  {
+    "source_id": "MCT-34886",
+    "title": "5A级旅游景区 - 杭州市西溪湿地旅游区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34886",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "7a4cb1bf44e24e70f568cff540e2358207310d9f0e3240157c48d71b3420b3a1",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-hangzhou-xixi-wetland"
+    ]
+  },
+  {
+    "source_id": "MCT-34887",
+    "title": "5A级旅游景区 - 绍兴市鲁迅故里•沈园景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34887",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "1da59029a6761ae84e23cf551c6b3c26564a0580c6e0a8886874206b21bd35d9",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-shaoxing-luxun-shenyuan"
+    ]
+  },
+  {
+    "source_id": "MCT-34888",
+    "title": "5A级旅游景区 - 衢州市根宫佛国文化旅游区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34888",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "b8cde25355141eb3f911b6be884c23df6edf1ab6f06e7cb2eaeb9b88c0d9edc2",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-quzhou-root-art"
+    ]
+  },
+  {
+    "source_id": "MCT-34889",
+    "title": "5A级旅游景区 - 湖州市南浔古镇景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34889",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "ec830ec19bda6a0639a70f10005ab2ba6971666fde3b41002f0b9481201126fe",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-huzhou-nanxun"
+    ]
+  },
+  {
+    "source_id": "MCT-34890",
+    "title": "5A级旅游景区 - 台州市天台山景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34890",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "8b8bb8289c31721d98ceedba26c02a422db01f86cec37eef41cecfb61b6c2e23",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-taizhou-tiantai-mountain"
+    ]
+  },
+  {
+    "source_id": "MCT-34891",
+    "title": "5A级旅游景区 - 台州市神仙居景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34891",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "97fdc233a0b564b57a66e2ef2bfa8946286fe2b6d3a4e4a554f69bf0b9e4a609",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-taizhou-shenxianju"
+    ]
+  },
+  {
+    "source_id": "MCT-34892",
+    "title": "5A级旅游景区 - 嘉兴市西塘古镇旅游景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34892",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "8db7c76bda9c2f0e7d3f368a7d3da0b3029594788b1690d980dba6a77269ea59",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-jiaxing-xitang"
+    ]
+  },
+  {
+    "source_id": "MCT-34893",
+    "title": "5A级旅游景区 - 衢州市江郎山•廿八都旅游区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34893",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "877f7ee7a3f3710406e6c4edd7c89d59d54d44ea10b930b5bf5a6ffc285a1ec6",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-quzhou-jianglang-nianbadu"
+    ]
+  },
+  {
+    "source_id": "MCT-34894",
+    "title": "5A级旅游景区 - 宁波市天一阁•月湖景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34894",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "ccf7f788b69bd4cd5fd3b60c34d1845b172f82b0b0b7705077beadcac4081c44",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-ningbo-tianyige-moon-lake"
+    ]
+  },
+  {
+    "source_id": "MCT-34895",
+    "title": "5A级旅游景区 - 缙云仙都景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34895",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "c163fb76ee567116ea6dda73e6c4dfe6fa11158b6b0105564906554f33b27c09",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-lishui-xiandu"
+    ]
+  },
+  {
+    "source_id": "MCT-34896",
+    "title": "5A级旅游景区 - 温州市刘伯温故里景区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34896",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "d70cf3d26b0464c48be54525d1e86dc9ff3172a4f5aae22f006833e42c458168",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-wenzhou-liubowen"
+    ]
+  },
+  {
+    "source_id": "MCT-34897",
+    "title": "5A级旅游景区 - 台州市台州府城文化旅游区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34897",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "2ed936419b7dbc51a76d103e67c7436da410c086c57e0e9a83d05848e28aa504",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-taizhou-taizhou-prefecture"
+    ]
+  },
+  {
+    "source_id": "MCT-34899",
+    "title": "5A级旅游景区 - 金华市双龙风景旅游区",
+    "source_uri": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34899",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": "073ef1a509633b2bb0a78b96bb8d02ac9724a923cc1ff487e785e11df6a36c97",
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-jinhua-shuanglong"
+    ]
+  },
+  {
+    "source_id": "SH-GOV-YUYUAN",
+    "source_uri": "https://www.shanghai.gov.cn/citywalk/20260625/3a8ac74e088f4d468d9c3434b0b43d94.html",
+    "title": "上海豫园",
+    "publisher": "上海市人民政府",
+    "published_on": "2026-06-25",
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": null,
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-shanghai-shanghai-yuyuan"
+    ]
+  },
+  {
+    "source_id": "SH-GOV-BUND",
+    "source_uri": "https://www.shanghai.gov.cn/citywalk/20260625/9dfb6f86b9664e018607b5cc9ec9a53c.html",
+    "title": "外滩风景区",
+    "publisher": "上海市人民政府",
+    "published_on": "2026-06-25",
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": null,
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-shanghai-shanghai-bund"
+    ]
+  },
+  {
+    "source_id": "ZJ-MCT-PROVINCE",
+    "source_uri": "https://lyfw.mct.gov.cn/site/special/province?pkey=zhejiang",
+    "title": "浙江省旅游资源栏目",
+    "publisher": "文化和旅游部",
+    "published_on": null,
+    "checked_on": "2026-12-18",
+    "observation_method": "web_text_read",
+    "observation_sha256": null,
+    "full_source_text_included": false,
+    "upstream_license": "not_asserted",
+    "used_by": [
+      "jzh-zhejiang-zhoushan-putuo-mountain"
+    ]
+  }
+]
