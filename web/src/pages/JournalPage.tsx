@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Banner, Shell } from "../components/Chrome";
 import { Icon } from "../components/icons";
 import { JournalComposer } from "../components/JournalComposer";
+import { Modal } from "../components/Modal";
 import { LAYOUTS } from "../composer";
 import { useTrip } from "../state/store";
 
@@ -11,6 +12,7 @@ export function JournalPage() {
   const pickMode = useRef<"add" | "replace">("add");
   const [more, setMore] = useState(false);
   const [evidence, setEvidence] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const pageRefs = trip.book?.pages[trip.bookIndex]?.refs || [];
   const evidenceItems = trip.tripMoments.filter((item) => !pageRefs.length || pageRefs.includes(item.id));
   const title = trip.book?.book_title || trip.story.pageTitle || (trip.live ? "今日手账" : "当时的手账");
@@ -232,6 +234,9 @@ export function JournalPage() {
               <button type="button" className="ghost" onClick={trip.addSection}>
                 添加段落
               </button>
+              <button type="button" className="ghost" disabled={pageCount <= 1} onClick={() => setConfirmDelete(true)}>
+                删除本页
+              </button>
               <button type="button" className="ghost" onClick={trip.regroupUnlocked}>
                 重排未锁定
               </button>
@@ -240,6 +245,28 @@ export function JournalPage() {
               </button>
             </div>
           </div>
+        )}
+        {confirmDelete && (
+          <Modal title="删除这一页" onClose={() => setConfirmDelete(false)}>
+            <p>
+              将删除手账当前这一页{pageTitle ? `「${pageTitle}」` : ""}，旅行记录仍会保留；删除后会写入新版本，不能自动恢复。
+            </p>
+            <div className="actions">
+              <button
+                type="button"
+                className="primary"
+                onClick={() => {
+                  setConfirmDelete(false);
+                  void trip.deleteBookPage();
+                }}
+              >
+                确认删除
+              </button>
+              <button type="button" className="ghost" onClick={() => setConfirmDelete(false)}>
+                取消
+              </button>
+            </div>
+          </Modal>
         )}
         {trip.exportWarning && <Banner tone="warn">{trip.exportWarning}</Banner>}
       </div>

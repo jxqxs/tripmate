@@ -102,6 +102,31 @@ def _candidate_view(task_name: str | None, task: dict | None, *, limit: int | No
     return rows
 
 
+def _expense_context(runtime, ctx) -> dict | None:
+    """作用：给模型提供当前行程的预算/消费摘要，便于判断是否要调用记账工具。
+    输入：runtime、上下文。
+    输出：精简账单摘要；没有行程时为空。
+    """
+    if not ctx.trip_id:
+        return None
+    try:
+        from app.services.expenses import expense_summary
+
+        summary = expense_summary(runtime, ctx.owner_id, uuid.UUID(str(ctx.trip_id)))
+        return {
+            "budget_fen": summary.get("budget_fen"),
+            "planned_fen": summary.get("planned_fen"),
+            "spent_fen": summary.get("spent_fen"),
+            "remaining_fen": summary.get("remaining_fen"),
+            "recent": [
+                {"expense_id": item.get("expense_id"), "title": item.get("title"), "amount_fen": item.get("amount_fen"), "category": item.get("category")}
+                for item in (summary.get("items") or [])[-5:]
+            ],
+        }
+    except Exception:
+        return None
+
+
 def context_snapshot(runtime, ctx) -> dict:
     """作用：整理给模型看的统一上下文，不包含身份凭据或其他用户数据。"""
     tasks_view: dict[str, dict] = {}
@@ -229,6 +254,7 @@ def context_snapshot(runtime, ctx) -> dict:
             for key, item in (ctx.preferences or {}).items()
         },
         "itinerary_check": _summarize_itinerary_context(ctx),
+        "expense": _expense_context(runtime, ctx),
     }
 
 
@@ -1910,6 +1936,28 @@ async def _h_journal_action(runtime, ctx, args, key, spoken):
     text_in = str(args.get("text") or spoken or "").strip()
     source_ids = [str(item).strip() for item in (args.get("source_ids") or []) if str(item).strip()]
     from app.journal.attach import add_moments_from_chat, is_add_to_journal_request
+    from app.journal.pages import delete_journal_page
+
+    if action == "delete_page":
+        try:
+            removed = delete_journal_page(runtime, ctx.owner_id, uuid.UUID(str(ctx.trip_id)), spoken=text_in or spoken)
+        except Exception as exc:
+            code = getattr(exc, "code", "ERROR")
+            text = {
+                "NO_JOURNAL": "这趟还没有手账，没有可删除的页面。",
+                "LAST_PAGE": "手账只剩最后一页了，不能删除；可以先修改这一页。",
+                "PAGE_MISSING": "没有找到要删除的那一页，请说明是第几页。",
+            }.get(code, "这次删除没有成功，手账保持原样。")
+            return _error(code, text)
+        title = removed.get("removed_title") or ""
+        text_out = f"已删除手账的一页{f'「{title}」' if title else ''}，现在还有 {removed.get('page_count')} 页。"
+        return _ok(
+            "journal.delete_page",
+            text_out,
+            payload={"journal": removed["journal"]},
+            model_result={"status": "ok", "action": "journal.delete_page", "journal": removed["journal"], "text": text_out},
+            needs_confirm=False,
+        )
 
     moment_only = bool(source_ids) and all(re.fullmatch(r"m\d+", sid, re.I) for sid in source_ids)
     direct_add = False
@@ -1982,6 +2030,81 @@ async def _h_journal_action(runtime, ctx, args, key, spoken):
         model_result=model_result,
         needs_confirm=bool(result.get("needs_confirm")),
         status="needs_clarification" if result.get("ask") else "ok",
+    )
+
+
+def _h_trip_expense(runtime, ctx, args, key, spoken):
+    """作用：对话记账与账单查询适配器，复用 expenses 业务服务。"""
+    from app.services.expenses import CATEGORIES, _guess_category, add_expense_from_chat, delete_expense, expense_summary, parse_expense_request, summary_text
+
+    if not ctx.trip_id:
+        return _clarify("expense.ask", "记账属于一趟旅行，先在对话里创建或进入一趟旅行，再告诉我花了多少。", ask="ask:expense_trip")
+    action = str(args.get("action") or "summary")
+    raw_text = str(args.get("text") or spoken or "").strip()
+    if action == "summary":
+        summary = expense_summary(runtime, ctx.owner_id, uuid.UUID(str(ctx.trip_id)))
+        text_out = summary_text(summary)
+        return _ok("expense.summary", text_out, payload={"summary": summary}, model_result={"status": "ok", "action": "expense.summary", "summary": summary, "text": text_out})
+    if action == "list":
+        summary = expense_summary(runtime, ctx.owner_id, uuid.UUID(str(ctx.trip_id)))
+        text_out = summary_text(summary)
+        return _ok("expense.list", text_out, payload={"summary": summary, "items": summary.get("items") or []}, model_result={"status": "ok", "action": "expense.list", "summary": summary, "items": summary.get("items") or [], "text": text_out})
+    if action == "delete":
+        expense_id = str(args.get("expense_id") or "").strip()
+        if not expense_id:
+            parsed = parse_expense_request(raw_text)
+            if parsed and parsed.get("action") == "summary":
+                summary = expense_summary(runtime, ctx.owner_id, uuid.UUID(str(ctx.trip_id)))
+                text_out = summary_text(summary)
+                return _ok("expense.summary", text_out, payload={"summary": summary}, model_result={"status": "ok", "action": "expense.summary", "summary": summary, "text": text_out})
+            return _clarify("expense.ask", "想删除哪一笔消费？告诉我项目和金额，或者先去账单里看编号。", ask="ask:expense_delete")
+        try:
+            delete_expense(runtime, ctx.owner_id, uuid.UUID(str(ctx.trip_id)), expense_id)
+        except Exception as exc:
+            code = getattr(exc, "code", "ERROR")
+            return _error(code, "没有找到这笔消费，或它已经删掉了。")
+        summary = expense_summary(runtime, ctx.owner_id, uuid.UUID(str(ctx.trip_id)))
+        text_out = "已删除这笔消费。" + summary_text(summary)
+        return _ok("expense.delete", text_out, payload={"summary": summary}, model_result={"status": "ok", "action": "expense.delete", "summary": summary, "text": text_out})
+    # action == add
+    parsed = parse_expense_request(raw_text) or {}
+    amount_fen = None
+    if args.get("amount_fen") is not None:
+        amount_fen = int(args["amount_fen"])
+    elif args.get("amount_yuan") is not None:
+        amount_fen = int(round(float(args["amount_yuan"]) * 100))
+    elif parsed.get("action") == "add":
+        amount_fen = int(parsed.get("amount_fen") or 0)
+    if not amount_fen:
+        return _clarify("expense.ask", "想记多少钱？告诉我金额和消费项目，例如“记一笔 海南鸡饭 20 元”。", ask="ask:expense_amount")
+    title = str(args.get("title") or "").strip() or str(parsed.get("title") or "").strip() or "一笔支出"
+    category = str(args.get("category") or "").strip() or str(parsed.get("category") or "").strip()
+    if category not in CATEGORIES:
+        category = _guess_category(f"{title} {raw_text}")
+    try:
+        added = add_expense_from_chat(
+            runtime,
+            ctx.owner_id,
+            uuid.UUID(str(ctx.trip_id)),
+            f"{key}-expense",
+            raw_text,
+            {"action": "add", "amount_fen": amount_fen, "title": title, "category": category},
+        )
+    except Exception as exc:
+        code = getattr(exc, "code", "ERROR")
+        return _error(code, "这笔账没有记上，请再试一次。")
+    saved = added.get("expense") or {}
+    summary = added.get("summary") or {}
+    title_out = str(saved.get("title") or title)
+    amount_out = int(saved.get("amount_fen") or amount_fen)
+    yuan_out = f"{amount_out / 100:.2f}".rstrip("0").rstrip(".")
+    text_out = f"已记下：{title_out} {yuan_out} 元（{category}）。" + summary_text(summary)
+    return _ok(
+        "expense.add",
+        text_out,
+        payload={"expense": saved, "summary": summary},
+        model_result={"status": "ok", "action": "expense.add", "expense": saved, "summary": summary, "text": text_out},
+        needs_confirm=False,
     )
 
 
@@ -2479,5 +2602,6 @@ HANDLERS = {
     "plan_trip_itinerary": _h_plan_trip_itinerary,
     "search_memories": _h_search_memories,
     "get_user_preferences": _h_get_user_preferences,
+    "trip_expense": _h_trip_expense,
     "get_trip_records": _h_get_trip_records,
 }

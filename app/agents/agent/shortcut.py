@@ -339,6 +339,24 @@ def resolve_shortcut(runtime, owner_id, spoken: str, thread_id, trip_id, *, ctx=
                     reason="pending_itinerary_option_unique",
                 )
 
+    # 2c0) 明确记账/查账指令：直接走记账服务，避免被模型误判为加入手账
+    if ctx.trip_id and not selection_task:
+        from app.services.expenses import parse_expense_request
+
+        expense_parsed = parse_expense_request(text)
+        if expense_parsed is not None:
+            if expense_parsed.get("action") == "add":
+                return _decision("record_expense", target={"kind": "expense"}, params=expense_parsed, reason="expense_add_direct")
+            if expense_parsed.get("action") == "summary":
+                return _decision("expense_summary", target={"kind": "expense"}, reason="expense_summary_direct")
+
+    # 2c1) 删除手账某一页：明确命令直接改书稿，不走模型
+    if ctx.trip_id and not selection_task:
+        from app.journal.pages import has_deletable_page, is_delete_page_request
+
+        if is_delete_page_request(text) and has_deletable_page(runtime, owner_id, str(ctx.trip_id), text):
+            return _decision("delete_journal_page", target={"kind": "journal"}, params={"text": text}, reason="journal_delete_page_direct")
+
     # 2c2) 把记录/图片/文案加入现有手账：明确命令直接追加到最近一本手账，不走模型
     if ctx.trip_id and not selection_task:
         from app.journal.attach import has_addable_target, is_add_to_journal_request, is_bare_moment_selection

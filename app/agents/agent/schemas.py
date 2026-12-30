@@ -219,12 +219,25 @@ class PlanTripItineraryArgs(ToolArgs):
 
 
 class JournalActionArgs(ToolArgs):
-    action: Literal["record", "generate", "preview", "include", "recall", "omit", "correct", "complete", "join"] = Field(
+    action: Literal["record", "generate", "preview", "include", "recall", "omit", "correct", "complete", "join", "delete_page"] = Field(
         default="preview",
-        description="手账或旅行记录业务动作：record 记录经历，generate/preview 预览或生成手账，join 把当前记录/照片/文案直接加入现有手账（可带 source_ids 如 m7），include 加入来源，recall 查原话，omit 移出，correct 更正，complete 完成奇遇",
+        description="手账或旅行记录业务动作：record 记录经历，generate/preview 预览或生成手账，join 把当前记录/照片/文案直接加入现有手账（可带 source_ids 如 m7），delete_page 删除现有手账的最后一页或指定页（如“删除最后一页手账”），include 加入来源，recall 查原话，omit 移出，correct 更正，complete 完成奇遇",
     )
     text: str = Field(default="", max_length=300, description="用户关于手账/旅行记录的原话或要记录的内容")
     source_ids: list[str] = Field(default_factory=list, max_length=8, description="加入手账时指定的已有记录/奇遇来源 ID")
+
+
+class TripExpenseArgs(ToolArgs):
+    action: Literal["add", "summary", "list", "delete"] = Field(
+        default="summary",
+        description="记账动作：add 记录一笔消费（如“花了20买海南鸡饭”），summary/list 查询预算、计划消费、已消费与剩余，delete 删除一笔消费。",
+    )
+    amount_yuan: float | None = Field(default=None, ge=0, le=10000000, description="金额（元），如 20 或 35.5；用户说 20 元/20 块时填 20")
+    amount_fen: int | None = Field(default=None, ge=0, description="金额（分）；仅在明确按分计算时填写，通常用 amount_yuan")
+    title: str = Field(default="", max_length=80, description="消费项目名称，如 海南鸡饭、打车、酒店")
+    category: str = Field(default="", max_length=20, description="分类：餐饮/交通/住宿/门票/购物/娱乐/其他；不确定可留空由服务端推断")
+    expense_id: str = Field(default="", max_length=80, description="action=delete 时要删除的支出编号")
+    text: str = Field(default="", max_length=300, description="用户关于记账或花费的原话，用于兜底解析金额和项目")
 
 
 class SearchMemoriesArgs(ToolArgs):
@@ -325,7 +338,12 @@ SCHEMAS: dict[str, tuple[type[ToolArgs], str, bool]] = {
     ),
     "journal_action": (
         JournalActionArgs,
-        "手账与旅行记录工具适配器：记录经历、查询/移出/更正记录、完成奇遇，或把记录/照片/缩略文案加入最近一本现有手账（action=join，可带 source_ids 如 m7）；加入手账会直接追加页面并绑定照片，不修改正式行程。",
+        "手账与旅行记录工具适配器：记录经历、查询/移出/更正记录、完成奇遇，把记录/照片/缩略文案加入最近一本现有手账（action=join，可带 source_ids 如 m7），或删除现有手账的一页（action=delete_page，text 写“最后一页/第2页”）；加入手账会直接追加页面并绑定照片，删除会真实改书稿并写入新版本。",
+        False,
+    ),
+    "trip_expense": (
+        TripExpenseArgs,
+        "旅行记账工具：用户说“我花了20买了份海南鸡饭”“记账打车35元”“记一笔咖啡28元”时用 action=add 记录消费（金额用 amount_yuan 元，title 填消费项目）；用户问“花了多少钱/预算还剩多少/消费明细/账单”时用 action=summary 返回预算、计划消费、已消费和剩余；用户要删掉某笔消费时用 action=delete。不要把这些记账话术当作加入手账。",
         False,
     ),
     "manage_trip_draft": (

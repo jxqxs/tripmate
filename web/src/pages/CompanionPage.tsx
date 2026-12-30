@@ -586,6 +586,9 @@ export function CompanionPage() {
               )}
             </div>
           </section>
+          {trip.connected && trip.expenseSummary && (
+            <CostRail summary={trip.expenseSummary} />
+          )}
           <QuestRail onDetail={openQuest} />
         </aside>
       </div>
@@ -726,5 +729,51 @@ function QuestDetail({ onClose }: { onClose: () => void }) {
         <p>现在没有进行中的奇遇。</p>
       )}
     </Modal>
+  );
+}
+
+
+function CostRail({ summary }: { summary: NonNullable<ReturnType<typeof useTrip>["expenseSummary"]> }) {
+  const spent = summary.spent_fen / 100;
+  const planned = summary.planned_fen / 100;
+  const budget = summary.budget_fen > 0 ? summary.budget_fen / 100 : null;
+  const remaining = summary.remaining_fen === null ? null : summary.remaining_fen / 100;
+  const items = (summary.items || []).filter((item) => item.active);
+  const recent = items.slice(-3).reverse();
+  return (
+    <section className="cost-rail">
+      <div className="split">
+        <h3>花销</h3>
+        <span className="guide">预算 {budget === null ? "未设置" : `¥${budget}`}</span>
+      </div>
+      <div className="cost-grid">
+        <div>
+          <small>计划消费</small>
+          <b>¥{planned}</b>
+        </div>
+        <div>
+          <small>已消费</small>
+          <b>¥{spent}</b>
+        </div>
+        <div>
+          <small>预算剩余</small>
+          <b>{remaining === null ? "不限" : `¥${remaining}`}</b>
+        </div>
+      </div>
+      {recent.length > 0 && (
+        <ul className="cost-list">
+          {recent.map((item) => (
+            <li key={item.expense_id}>
+              <span>
+                {item.title}
+                <small>{item.category}</small>
+              </span>
+              <b>¥{item.amount_fen / 100}</b>
+            </li>
+          ))}
+        </ul>
+      )}
+      {recent.length === 0 && <p className="guide" style={{ marginTop: 6 }}>还没有消费记录。</p>}
+    </section>
   );
 }

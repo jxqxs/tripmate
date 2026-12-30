@@ -40,9 +40,11 @@ class EventDraft(BaseModel):
 
 
 class ExpenseDraft(BaseModel):
-    """一笔实付。"""
-    slot: int  # 费用行
-    amount_fen: int  # 实付分
+    """一笔实付或计划外消费。"""
+    slot: int | None = None  # 对应费用行；为空表示计划外自由消费
+    amount_fen: int = Field(ge=0)  # 实付分
+    title: str = ""  # 消费项目，如 海南鸡饭
+    category: str = "其他"  # 分类
     source: str = "user"  # 来源
     refund_status: str = "none"  # 退款状态
 
@@ -180,6 +182,22 @@ def post_event(trip_id: uuid.UUID, request: Request, body: EventDraft):
     return add_event(request.app.state.runtime, owner_id, trip_id, key, body.model_dump())  # 计划确认不会自动到访
 
 
+@router.get("/trips/{trip_id}/expenses")
+def get_expenses(trip_id: uuid.UUID, request: Request):
+    """作用：读取这趟旅行的记账明细和预算汇总。
+    输入：trip_id 和 request。
+    输出：{summary, items}；没有计划时也会返回已记录的消费。
+    """
+    from app.services.expenses import expense_summary
+
+    owner_id, _csrf = _owner(request)
+    runtime = request.app.state.runtime
+    if read_trip(runtime.engine, owner_id, runtime.environment, trip_id) is None:
+        raise TripError(404, "NOT_FOUND")
+    summary = expense_summary(runtime, owner_id, trip_id)
+    return {"trip_id": str(trip_id), "summary": summary, "items": summary.get("items") or []}
+
+
 @router.post("/trips/{trip_id}/expenses")
 def post_expense(trip_id: uuid.UUID, request: Request, body: ExpenseDraft):
     """作用：记录一笔实付。
@@ -189,3 +207,18 @@ def post_expense(trip_id: uuid.UUID, request: Request, body: ExpenseDraft):
     owner_id = _writer(request)  # 写操作
     key = request.headers.get("idempotency-key", "").strip()  # 幂等键
     return add_expense(request.app.state.runtime, owner_id, trip_id, key, body.model_dump())  # 实付单独保存
+
+
+@router.delete("/trips/{trip_id}/expenses/{expense_id}")
+def remove_expense(trip_id: uuid.UUID, expense_id: str, request: Request):
+    """作用：删除一笔记账记录。
+    输入：trip_id、expense_id 和 request。
+    输出：删除结果和最新汇总。
+    """
+    from app.services.expenses import delete_expense, expense_summary
+
+    owner_id = _writer(request)
+    runtime = request.app.state.runtime
+    deleted = delete_expense(runtime, owner_id, trip_id, expense_id)
+    summary = expense_summary(runtime, owner_id, trip_id)
+    return {**deleted, "summary": summary}

@@ -34,7 +34,7 @@ import {
   reliefActivity,
   searchTrips,
 } from "../data/mock";
-import { mapActivities, mapTrip, type ServerPlan } from "../planMap";
+import { mapActivities, mapTrip, type ExpenseSummary, type ServerPlan } from "../planMap";
 import {
   applyPolish,
   applySplit,
@@ -176,6 +176,9 @@ interface Store {
   confirmRelief: () => void;
   keepPlan: () => void;
   knownCost: number;
+  expenseSummary: ExpenseSummary | null;
+  addExpense: (title: string, amountYuan: number, category?: string) => Promise<void>;
+  deleteExpense: (expenseId: string) => Promise<void>;
   lodgingPending: boolean;
   scene: QuestScene;
   setScene: (scene: QuestScene) => void;
@@ -288,6 +291,7 @@ interface Store {
   setBookPage: (index: number) => void;
   openFragment: (fragment?: { journal_id?: string; revision?: number; page_id?: string; section_id?: string } | null) => Promise<boolean>;
   moveBookPage: (direction: number) => Promise<void>;
+  deleteBookPage: () => Promise<void>;
   patchPreview?: PatchPreview;
   journalPreview?: JournalPreview;
   confirmPatch: () => Promise<void>;
@@ -383,6 +387,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const [exportWarning, setExportWarning] = useState("");
   const [planRevision, setPlanRevision] = useState(0);
   const [planDates, setPlanDates] = useState<string[]>([]);
+  const [expenseSummary, setExpenseSummary] = useState<ExpenseSummary | null>(null);
   const [itineraryLegs, setItineraryLegs] = useState<ItineraryLeg[]>([]);
   const [pendingProposal, setPendingProposal] = useState<Store["pendingProposal"]>();
   const [pendingJournal, setPendingJournal] = useState<Store["pendingJournal"]>();
@@ -700,6 +705,8 @@ export function TripProvider({ children }: { children: ReactNode }) {
             proposal?: { proposal_id: string; preview_ref: string; base_revision: number; summary: string };
             quest?: { quest_id: string; prompt?: string; awards?: { id?: string; title?: string; rule_id?: string }[] };
             awards?: { id?: string; title?: string; rule_id?: string }[];
+            summary?: ExpenseSummary;
+            expense?: Record<string, unknown>;
           }>(
             await api("/api/v1/turns", {
               method: "POST",
@@ -788,10 +795,16 @@ export function TripProvider({ children }: { children: ReactNode }) {
             void loadRecords();
             if (currentTripId) void loadExistingBook(currentTripId, epoch);
           }
-          if (result.action === "journal.generate" && result.journal?.book) {
+          if ((result.action === "journal.generate" || result.action === "journal.delete_page") && result.journal?.book) {
             applyBook(result.journal.book, result.journal.journal_id);
             setJournalState("ready");
             setRecordedHint("");
+          }
+          if (result.summary && typeof result.summary === "object" && "spent_fen" in result.summary) {
+            setExpenseSummary(result.summary as ExpenseSummary);
+          }
+          if (typeof result.action === "string" && result.action.startsWith("expense.") && currentTripId) {
+            void loadExpenses(currentTripId, epoch);
           }
           if ((result.action === "journal.patch" || result.action === "plan.patch.mixed") && result.journal?.before && result.journal.after) {
             setPatchPreview(result.journal as PatchPreview);
@@ -1140,6 +1153,42 @@ export function TripProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  async function loadExpenses(tripId: string, epoch = sessionEpochRef.current) {
+    try {
+      const response = await api(`/api/v1/trips/${tripId}/expenses`);
+      if (sessionEpochRef.current !== epoch) return;
+      if (!response.ok) {
+        setExpenseSummary(null);
+        return;
+      }
+      const body = await readJson<{ summary?: ExpenseSummary }>(response);
+      if (sessionEpochRef.current !== epoch) return;
+      setExpenseSummary(body.summary || null);
+    } catch {
+      if (sessionEpochRef.current === epoch) setExpenseSummary(null);
+    }
+  }
+
+  async function addExpense(title: string, amountYuan: number, category = "其他") {
+    if (!connected || !currentTripId || !Number.isFinite(amountYuan) || amountYuan <= 0) return;
+    await readJson(
+      await api(`/api/v1/trips/${currentTripId}/expenses`, {
+        method: "POST",
+        body: JSON.stringify({ amount_fen: Math.round(amountYuan * 100), title: title.trim() || "一笔支出", category }),
+      }),
+    );
+    await loadExpenses(currentTripId);
+  }
+
+  async function deleteExpense(expenseId: string) {
+    if (!connected || !currentTripId) return;
+    const body = await readJson<{ summary?: ExpenseSummary }>(
+      await api(`/api/v1/trips/${currentTripId}/expenses/${expenseId}`, { method: "DELETE" }),
+    );
+    if (body.summary) setExpenseSummary(body.summary);
+    else await loadExpenses(currentTripId);
+  }
+
   async function loadPlan(tripId: string, epoch = sessionEpochRef.current) {
     const response = await api(`/api/v1/trips/${tripId}/plan`);
     if (sessionEpochRef.current !== epoch) return null;
@@ -1148,6 +1197,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
       setPlanDates([]);
       setItineraryLegs([]);
       setActivities([]);
+      void loadExpenses(tripId, epoch);
       return null;
     }
     const plan = await readJson<ServerPlan>(response);
@@ -1156,6 +1206,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
     setPlanDates(Array.isArray(plan.plan.dates) ? plan.plan.dates : []);
     setActivities(mapActivities(plan));
     void loadItineraryLegs(tripId, epoch);
+    void loadExpenses(tripId, epoch);
     return plan;
   }
 
@@ -1170,6 +1221,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
       setActivities([]);
       setPlanDates([]);
       setItineraryLegs([]);
+      setExpenseSummary(null);
       setBook(null);
       setJournalState("empty");
       setSurfaceState("empty");
@@ -1662,6 +1714,33 @@ export function TripProvider({ children }: { children: ReactNode }) {
       setBookIndex(target);
     } catch {
       setExportWarning("这一页还没移过去。");
+    }
+  }
+
+  async function deleteBookPage() {
+    if (!connected || !book || !journalId) return;
+    const current = withCurrentPage(book, storyRef.current || story, bookIndex);
+    if (current.pages.length <= 1) {
+      setExportWarning("手账只剩最后一页了，不能删除；可以直接修改这一页。");
+      return;
+    }
+    const pages = current.pages.filter((_, index) => index !== bookIndex);
+    const target = Math.min(bookIndex, pages.length - 1);
+    const nextBook = { ...current, pages, page_count: pages.length };
+    try {
+      const saved = await readJson<{ journal_id: string; revision: number; book?: StoryBook }>(
+        await api(`/api/v1/journals/${journalId}`, {
+          method: "PATCH",
+          headers: { "If-Match": `"${journalRevisionRef.current}"` },
+          body: JSON.stringify({ book: nextBook }),
+        }),
+      );
+      journalRevisionRef.current = saved.revision;
+      setJournalRevision(saved.revision);
+      pendingJump.current = { page_id: pages[target]?.page_id || "", section_id: "" };
+      if (saved.book) applyBook(saved.book, saved.journal_id);
+    } catch {
+      setExportWarning("这一页还没删掉。");
     }
   }
 
@@ -2397,6 +2476,9 @@ export function TripProvider({ children }: { children: ReactNode }) {
       keepPlan,
       updateActivity,
       knownCost,
+      expenseSummary,
+      addExpense,
+      deleteExpense,
       lodgingPending: true,
       scene,
       setScene,
@@ -2766,6 +2848,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
       bookIndex,
       generateBusy,
       generateBook,
+      deleteBookPage,
       setBookPage,
       openFragment,
       moveBookPage,

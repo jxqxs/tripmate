@@ -24,7 +24,7 @@ def _paid_map(conn, environment: str, trip_id: uuid.UUID) -> dict[int, dict]:
             """
             SELECT slot, amount_fen, refund_status FROM app.trip_expenses
             -- 同一费用行以后写的实付为准
-            WHERE environment = :environment AND trip_id = :trip_id
+            WHERE environment = :environment AND trip_id = :trip_id AND slot IS NOT NULL
             ORDER BY created_at
             """
         ),
@@ -658,17 +658,33 @@ def list_events(runtime, owner_id: uuid.UUID, trip_id: uuid.UUID) -> list[dict]:
 
 
 def add_expense(runtime, owner_id: uuid.UUID, trip_id: uuid.UUID, key: str, body: dict) -> dict:
-    """作用：记录一笔实付。已付项在后续汇总中替代估价。
-    输入：runtime、owner_id、trip_id、幂等键、body。
+    """作用：记录一笔实付或计划外消费。已付项在后续汇总中替代估价。
+    输入：runtime、owner_id、trip_id、幂等键、body（slot 可空，title/category 为自由消费信息）。
     输出：含 expense_id 的字典。
     """
     if not key:
         raise TripError(422, "IDEMPOTENCY_KEY")  # 写支出要幂等
-    slot = body.get("slot")  # 费用行
+    raw_slot = body.get("slot")  # 费用行，可为空表示计划外自由消费
+    slot = raw_slot if isinstance(raw_slot, int) else None
+    if raw_slot is not None and not isinstance(raw_slot, int):
+        raise TripError(422, "INVALID_INPUT")
     amount = body.get("amount_fen")  # 实付分
-    if not isinstance(slot, int) or not isinstance(amount, int) or amount < 0:
+    if not isinstance(amount, int) or isinstance(amount, bool) or amount < 0:
         raise TripError(422, "INVALID_INPUT")  # 金额必须是整数分
-    digest = request_hash({"slot": slot, "amount_fen": amount, "refund_status": body.get("refund_status") or "none"})  # 指纹
+    title = str(body.get("title") or "").strip()[:80]
+    category = str(body.get("category") or "其他").strip()[:20] or "其他"
+    if slot is None and not title:
+        title = "一笔支出"
+    refund_status = str(body.get("refund_status") or "none")
+    digest = request_hash(
+        {
+            "slot": slot,
+            "amount_fen": amount,
+            "refund_status": refund_status,
+            "title": title,
+            "category": category,
+        }
+    )  # 指纹
     expense_id = uuid.uuid4()  # 新支出
     with runtime.engine.begin() as conn:
         bind_user(conn, owner_id, runtime.environment)  # 当前用户
@@ -680,58 +696,69 @@ def add_expense(runtime, owner_id: uuid.UUID, trip_id: uuid.UUID, key: str, body
             if existing[1] != digest:
                 raise TripError(409, "IDEMPOTENCY_MISMATCH")
             saved = conn.execute(
-                text("SELECT amount_fen, source FROM app.trip_expenses WHERE id = :id"),
+                text("SELECT amount_fen, source, slot, title, category FROM app.trip_expenses WHERE id = :id"),
                 {"id": existing[0]},
-            ).first()
+            ).mappings().first()
             return {
                 "expense_id": str(existing[0]),
-                "source": saved[1] if saved else "user",
-                "amount_fen": saved[0] if saved else amount,
+                "source": saved["source"] if saved else "user",
+                "amount_fen": saved["amount_fen"] if saved else amount,
+                "slot": saved["slot"] if saved else slot,
+                "title": saved["title"] if saved else title,
+                "category": saved["category"] if saved else category,
                 "kept": True,
             }  # 重放
         trip = conn.execute(text("SELECT id FROM app.trips WHERE id = :id"), {"id": trip_id}).first()
         if trip is None:
             raise TripError(404, "NOT_FOUND")
-        paid = conn.execute(
-            text(
-                """
-                SELECT id, amount_fen, source FROM app.trip_expenses
-                WHERE trip_id = :trip_id AND slot = :slot
-                ORDER BY created_at
-                LIMIT 1
-                """
-            ),
-            {"trip_id": trip_id, "slot": slot},
-        ).first()
-        if paid is not None:
-            conn.execute(
+        if slot is not None:
+            paid = conn.execute(
                 text(
                     """
-                    INSERT INTO app.idempotency (environment, id, owner_id, scope, key, request_hash, result_ref)
-                    VALUES (:environment, :id, :owner_id, :scope, :key, :request_hash, :result_ref)
+                    SELECT id, amount_fen, source, title, category FROM app.trip_expenses
+                    WHERE trip_id = :trip_id AND slot = :slot AND refund_status <> 'refunded'
+                    ORDER BY created_at
+                    LIMIT 1
                     """
                 ),
-                {
-                    "environment": runtime.environment,
-                    "id": uuid.uuid4(),
-                    "owner_id": owner_id,
-                    "scope": EXPENSE_SCOPE,
-                    "key": key,
-                    "request_hash": digest,
-                    "result_ref": paid[0],
-                },
-            )
-            return {
-                "expense_id": str(paid[0]),
-                "source": paid[2],
-                "amount_fen": paid[1],
-                "kept": True,
-            }  # 已付项不被后续报价覆盖或累加
+                {"trip_id": trip_id, "slot": slot},
+            ).mappings().first()
+            if paid is not None:
+                conn.execute(
+                    text(
+                        """
+                        INSERT INTO app.idempotency (environment, id, owner_id, scope, key, request_hash, result_ref)
+                        VALUES (:environment, :id, :owner_id, :scope, :key, :request_hash, :result_ref)
+                        """
+                    ),
+                    {
+                        "environment": runtime.environment,
+                        "id": uuid.uuid4(),
+                        "owner_id": owner_id,
+                        "scope": EXPENSE_SCOPE,
+                        "key": key,
+                        "request_hash": digest,
+                        "result_ref": paid["id"],
+                    },
+                )
+                return {
+                    "expense_id": str(paid["id"]),
+                    "source": paid["source"],
+                    "amount_fen": paid["amount_fen"],
+                    "slot": slot,
+                    "title": paid["title"] or title,
+                    "category": paid["category"] or category,
+                    "kept": True,
+                }  # 已付项不被后续报价覆盖或累加
         conn.execute(
             text(
                 """
-                INSERT INTO app.trip_expenses (environment, id, owner_id, trip_id, slot, amount_fen, source, refund_status)
-                VALUES (:environment, :id, :owner_id, :trip_id, :slot, :amount_fen, :source, :refund_status)
+                INSERT INTO app.trip_expenses (
+                  environment, id, owner_id, trip_id, slot, amount_fen, source, refund_status, title, category
+                )
+                VALUES (
+                  :environment, :id, :owner_id, :trip_id, :slot, :amount_fen, :source, :refund_status, :title, :category
+                )
                 """
             ),
             {
@@ -742,7 +769,9 @@ def add_expense(runtime, owner_id: uuid.UUID, trip_id: uuid.UUID, key: str, body
                 "slot": slot,
                 "amount_fen": amount,
                 "source": str(body.get("source") or "user"),
-                "refund_status": str(body.get("refund_status") or "none"),
+                "refund_status": refund_status,
+                "title": title,
+                "category": category,
             },
         )
         conn.execute(
@@ -766,5 +795,8 @@ def add_expense(runtime, owner_id: uuid.UUID, trip_id: uuid.UUID, key: str, body
         "expense_id": str(expense_id),
         "source": str(body.get("source") or "user"),
         "amount_fen": amount,
+        "slot": slot,
+        "title": title,
+        "category": category,
         "kept": False,
     }  # 手填来源对外可见

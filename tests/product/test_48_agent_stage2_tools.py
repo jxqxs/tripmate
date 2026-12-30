@@ -616,3 +616,67 @@ def test_r16_add_photo_and_shortened_copy_to_existing_journal(monkeypatch):
             assert len(fetched["book"]["pages"]) == old_pages + 1
     finally:
         _close(app)
+
+
+def test_r17_journal_delete_page_and_expense_ledger(monkeypatch):
+    """删除手账最后一页必须真实写入新版本；记账话术不能被误加入手账，并要写入支出与汇总。"""
+    monkeypatch.setenv("TM_AGENT_TOOL_LOOP", "1")
+    app = _app()
+    username, password = _new_user(app, "r17j")
+    try:
+        with TestClient(app) as client:
+            csrf = _login(client, username, password)
+            trip_id = _trip(client, csrf, "扬州记账")
+            for text in ("这是我拍的晚霞", "这是我拍的湖水"):
+                saved = client.post(
+                    f"/api/v1/trips/{trip_id}/journal/moments",
+                    headers=_headers(csrf),
+                    json={"text": text, "source": "manual", "keep_whole": True},
+                )
+                assert saved.status_code in {200, 201}, saved.text
+            generated = client.post(
+                f"/api/v1/trips/{trip_id}/journal/book",
+                headers=_headers(csrf),
+                json={"text": "先做本手账", "may_generate": True},
+            )
+            assert generated.status_code == 200, generated.text
+            old = generated.json()
+            old_pages = len(old["book"]["pages"])
+            assert old_pages >= 2, old
+
+            deleted = _turn(client, csrf, "把现在手账的最后一页删除", trip_id=trip_id).json()
+            assert deleted.get("branch") == "unified_shortcut", deleted
+            assert deleted.get("action") == "journal.delete_page", deleted
+            journal = deleted.get("journal") or {}
+            assert int(journal.get("revision") or 0) > int(old["revision"]), (journal.get("revision"), old["revision"])
+            assert len((journal.get("book") or {}).get("pages") or []) == old_pages - 1, journal
+            fetched = client.get(f"/api/v1/trips/{trip_id}/journal").json()
+            assert len(fetched["book"]["pages"]) == old_pages - 1, fetched
+
+            added = _turn(client, csrf, "我花了20买了份海南鸡饭", trip_id=trip_id).json()
+            assert added.get("branch") == "unified_shortcut", added
+            assert added.get("action") == "expense.add", added
+            assert "海南鸡饭" in str(added.get("text") or ""), added
+            summary = added.get("summary") or {}
+            assert summary.get("spent_fen") == 2000, summary
+            assert len(summary.get("items") or []) == 1, summary
+            item = (summary.get("items") or [])[0]
+            assert item.get("title") == "海南鸡饭" and item.get("category") == "餐饮" and item.get("slot") is None, item
+            after_expense = client.get(f"/api/v1/trips/{trip_id}/journal").json()
+            assert len(after_expense["book"]["pages"]) == old_pages - 1, "记账不应追加手账页面"
+
+            asked = _turn(client, csrf, "我花了多少钱", trip_id=trip_id).json()
+            assert asked.get("branch") == "unified_shortcut", asked
+            assert asked.get("action") == "expense.summary", asked
+            assert "已消费 20 元" in str(asked.get("text") or ""), asked
+
+            listed = client.get(f"/api/v1/trips/{trip_id}/expenses")
+            assert listed.status_code == 200, listed.text
+            body = listed.json()
+            assert body["summary"]["spent_fen"] == 2000, body
+            expense_id = body["items"][0]["expense_id"]
+            removed = client.delete(f"/api/v1/trips/{trip_id}/expenses/{expense_id}", headers=_headers(csrf))
+            assert removed.status_code == 200, removed.text
+            assert removed.json()["summary"]["spent_fen"] == 0, removed.text
+    finally:
+        _close(app)

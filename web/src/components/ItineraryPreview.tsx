@@ -106,6 +106,7 @@ export function ItineraryPreview({
                         {title && <small>{title}</small>}
                       </div>
                       <span className={`itin-tag${item.status === "visited" ? " done" : ""}`}>
+                        {item.costYuan !== null && item.costYuan !== undefined ? `¥${item.costYuan} · ` : ""}
                         {STATUS_TEXT[item.status] || item.status}
                       </span>
                     </div>

@@ -338,3 +338,15 @@ dialog input::placeholder{color:#839087}
 .itin-leg span{color:#9db0a5}
 .itin-leg em{font-style:normal}
 .itin-leg.unknown{color:#a0aca4}
+
+.cost-rail{padding:14px 18px;border:1px solid var(--line,#e5e0d5);border-radius:18px;background:#fff}
+.cost-rail .split{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cost-rail h3{margin:0;font-size:14px;font-weight:600}
+.cost-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.cost-grid div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:12px;background:rgba(246,243,235,.85)}
+.cost-grid small,.cost-list small{font-size:11px;color:#6b7f77}
+.cost-grid b{font-size:14px;font-variant-numeric:tabular-nums}
+.cost-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cost-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.cost-list span{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cost-list b{font-variant-numeric:tabular-nums}

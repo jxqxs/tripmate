@@ -499,6 +499,49 @@ async def _execute_shortcut(runtime, owner_id, ctx, shortcut: dict, spoken: str,
                 }
             except TripError as exc:
                 result = {"action": "chat", "text": f"这张手账卡暂时不能处理（{exc.code}），手账保持原样。"}
+    elif action in {"record_expense", "expense_summary"}:
+        from app.services.expenses import add_expense_from_chat, expense_summary, summary_text
+
+        if ctx.trip_id is None:
+            result = {"action": "chat", "text": "记账属于一趟旅行，先在对话里创建或进入一趟旅行，再告诉我花了多少。"}
+        elif action == "record_expense":
+            try:
+                added = add_expense_from_chat(runtime, owner_id, uuid.UUID(str(ctx.trip_id)), f"{key}-expense", spoken, params)
+                saved = added.get("expense") or {}
+                summary = added.get("summary") or {}
+                title = str(saved.get("title") or params.get("title") or "一笔支出")
+                amount_fen = int(saved.get("amount_fen") or params.get("amount_fen") or 0)
+                category = str(saved.get("category") or params.get("category") or "其他")
+                yuan = f"{amount_fen / 100:.2f}".rstrip("0").rstrip(".")
+                text_out = f"已记下：{title} {yuan} 元（{category}）。" + summary_text(summary)
+                result = {"action": "expense.add", "expense": saved, "summary": summary, "text": text_out}
+            except TripError as exc:
+                result = {"action": "chat", "text": f"这笔账没有记上（{exc.code}），请再告诉我金额和消费项目。"}
+        else:
+            summary = expense_summary(runtime, owner_id, uuid.UUID(str(ctx.trip_id)))
+            result = {"action": "expense.summary", "summary": summary, "text": summary_text(summary)}
+    elif action == "delete_journal_page":
+        from app.journal.pages import delete_journal_page
+
+        if ctx.trip_id is None:
+            result = {"action": "chat", "text": "手账属于正式行程，先创建或进入一趟旅行再删除手账页。"}
+        else:
+            try:
+                removed = delete_journal_page(runtime, owner_id, uuid.UUID(str(ctx.trip_id)), spoken=spoken)
+                title = removed.get("removed_title") or ""
+                result = {
+                    "action": "journal.delete_page",
+                    "journal": removed["journal"],
+                    "text": f"已删除手账的最后一页{f'「{title}」' if title else ''}，现在还有 {removed.get('page_count')} 页。",
+                }
+            except TripError as exc:
+                text = {
+                    "NO_JOURNAL": "这趟还没有手账，没有可删除的页面。",
+                    "LAST_PAGE": "手账只剩最后一页了，不能删除；可以先修改这一页。",
+                    "NO_PAGE": "这本手账里没有可删除的页面。",
+                    "PAGE_MISSING": "没有找到要删除的那一页，请说明是第几页。",
+                }.get(exc.code, f"这次删除没有成功（{exc.code}），手账保持原样。")
+                result = {"action": "chat", "text": text}
     elif action == "add_moments_to_journal":
         from app.journal.attach import add_moments_from_chat
 

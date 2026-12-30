@@ -42,6 +42,32 @@ export type ServerPlan = {
   };
 };
 
+export type ExpenseItem = {
+  expense_id: string;
+  slot: number | null;
+  title: string;
+  category: string;
+  amount_fen: number;
+  source: string;
+  refund_status: string;
+  created_at: string;
+  active: boolean;
+};
+
+export type ExpenseSummary = {
+  trip_id: string;
+  budget_fen: number;
+  planned_fen: number;
+  spent_fen: number;
+  unplanned_fen: number;
+  slot_spent_fen: number;
+  refunded_fen: number;
+  remaining_fen: number | null;
+  plan_remaining_fen: number | null;
+  unknown_slots: unknown;
+  items: ExpenseItem[];
+};
+
 const statuses = new Set<ActivityStatus>(["planned", "confirmed", "visited", "cancelled", "unknown"]);
 
 export function mapActivities(plan: ServerPlan): Activity[] {

@@ -32,7 +32,12 @@ export function PlanSheet() {
       <header>
         <p className="text-sm text-sage-deep">{trip.tripDates} · {trip.tripCity}</p>
         <h1 className="font-hand text-3xl">{trip.tripTitle}</h1>
-        <p className="mt-2">已知费用 {yuan(trip.activities.length ? trip.knownCost : null)}{trip.live ? "，住宿待核" : ""}</p>
+        <p className="mt-2">
+          计划消费 {trip.expenseSummary ? yuan(Math.round(trip.expenseSummary.planned_fen / 100)) : yuan(trip.activities.length ? trip.knownCost : null)}
+          {trip.expenseSummary ? ` · 已消费 ${yuan(Math.round(trip.expenseSummary.spent_fen / 100))}` : ""}
+          {trip.expenseSummary && trip.expenseSummary.remaining_fen !== null ? ` · 预算剩余 ${yuan(Math.round(trip.expenseSummary.remaining_fen / 100))}` : ""}
+          {trip.live ? "，住宿待核" : ""}
+        </p>
         <span className="mt-1 inline-block rounded-full bg-mist px-2 py-0.5 text-xs text-sage-deep">
           {trip.connected ? "受邀试用 · 服务端数据" : "演示数据"}
         </span>
@@ -68,6 +73,7 @@ export function PlanSheet() {
           </div>
         </Modal>
       )}
+      {trip.connected && trip.expenseSummary && <ExpenseLedger />}
       <div className="mt-4 flex flex-wrap gap-2">
         {availableDays.map((value) => (
           <button key={value} type="button" className={`rounded-full px-4 ${day === value ? "bg-sage text-white" : "bg-white"}`} onClick={() => setDay(value)}>
@@ -151,5 +157,94 @@ export function PlanDrawer() {
         </div>
       </aside>
     </div>
+  );
+}
+
+
+function ExpenseLedger() {
+  const trip = useTrip();
+  const summary = trip.expenseSummary;
+  const [title, setTitle] = useState("");
+  const [amount, setAmount] = useState("");
+  const [category, setCategory] = useState("餐饮");
+  const [busy, setBusy] = useState(false);
+  const [hint, setHint] = useState("");
+  const [confirmId, setConfirmId] = useState("");
+  if (!summary) return null;
+  const budget = summary.budget_fen > 0 ? yuan(Math.round(summary.budget_fen / 100)) : "未设置";
+  const remaining = summary.remaining_fen === null ? "不限" : yuan(Math.round(summary.remaining_fen / 100));
+  const items = (summary.items || []).filter((item) => item.active);
+  async function submit() {
+    const value = Number(amount);
+    if (!title.trim() || !Number.isFinite(value) || value <= 0) {
+      setHint("请填写消费项目和大于 0 的金额。");
+      return;
+    }
+    setBusy(true);
+    setHint("");
+    try {
+      await trip.addExpense(title, value, category);
+      setTitle("");
+      setAmount("");
+    } catch {
+      setHint("这笔账没有记上，请再试一次。");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <section className="mt-4 rounded-[28px] border border-line bg-white p-4">
+      <h2 className="font-medium">行程账本</h2>
+      <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
+        <p>总预算：{budget}</p>
+        <p>计划消费：{yuan(Math.round(summary.planned_fen / 100))}</p>
+        <p>已消费：{yuan(Math.round(summary.spent_fen / 100))}</p>
+        <p>预算剩余：{remaining}</p>
+      </div>
+      <div className="mt-3 flex flex-wrap items-end gap-2">
+        <label className="text-sm">
+          消费项目
+          <input className="ml-2 rounded-full border border-line px-3 py-1" value={title} onChange={(event) => setTitle(event.target.value.slice(0, 40))} placeholder="如 海南鸡饭" />
+        </label>
+        <label className="text-sm">
+          金额（元）
+          <input className="ml-2 w-24 rounded-full border border-line px-3 py-1" type="number" min="0" step="0.01" value={amount} onChange={(event) => setAmount(event.target.value)} placeholder="20" />
+        </label>
+        <label className="text-sm">
+          分类
+          <select className="ml-2 rounded-full border border-line bg-white px-3 py-1" value={category} onChange={(event) => setCategory(event.target.value)}>
+            {["餐饮", "交通", "住宿", "门票", "购物", "娱乐", "其他"].map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+          </select>
+        </label>
+        <button type="button" className="rounded-full bg-sage px-4 text-white" disabled={busy} onClick={() => void submit()}>
+          {busy ? "记账中…" : "记一笔"}
+        </button>
+      </div>
+      {hint && <p className="mt-2 text-sm text-amber-700">{hint}</p>}
+      {items.length > 0 ? (
+        <ul className="mt-3 space-y-2 text-sm">
+          {items.map((item) => (
+            <li key={item.expense_id} className="flex items-center justify-between gap-2 rounded-2xl border border-line px-3 py-2">
+              <span>
+                {item.title} · {item.category} · {yuan(Math.round(item.amount_fen / 100))}
+                {item.slot === null ? "（计划外）" : "（行程项）"}
+              </span>
+              {confirmId === item.expense_id ? (
+                <span className="flex gap-2">
+                  <button type="button" className="rounded-full bg-sage px-3 text-white" onClick={() => { setConfirmId(""); void trip.deleteExpense(item.expense_id); }}>确认删除</button>
+                  <button type="button" className="rounded-full border border-line px-3" onClick={() => setConfirmId("")}>取消</button>
+                </span>
+              ) : (
+                <button type="button" className="rounded-full border border-line px-3" onClick={() => setConfirmId(item.expense_id)}>删除</button>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-3 text-sm text-sage-deep">还没有消费记录，可以在对话里说“我花了20买海南鸡饭”，也可以在这里记一笔。</p>
+      )}
+    </section>
   );
 }
